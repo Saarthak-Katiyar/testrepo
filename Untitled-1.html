@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPS-84 MUN | 1st Edition</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        html { scroll-behavior: smooth; }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .nav-logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-logo span { color: #f59e0b; }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: #f59e0b; }
+        .btn-register {
+            background: #f59e0b;
+            color: #111 !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 800;
+            transition: background 0.3s ease, transform 0.2s;
+        }
+        .btn-register:hover {
+            background: #d97706;
+            transform: scale(1.05);
+        }
+
+        /* Hero Section with Official Banner */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.5), rgba(10, 25, 47, 0.6)), 
+                        url('WOW.png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #0f172a;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #0f172a;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+            animation: fadeInDown 1s ease;
+        }
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+        .hero-btn {
+            background: #0f172a;
+            border: 2px solid #0f172a;
+            color: #fff;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 1.5s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .hero-btn:hover {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: #111;
+        }
+
+        /* Committees Section */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 4rem 0 2rem;
+            color: #0f172a;
+        }
+        .committees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 5%;
+            margin-bottom: 5rem;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .card-agenda {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .card-btn {
+            align-self: flex-start;
+            background: #0f172a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .card-btn:hover { background: #334155; }
+
+        /* Modal / Rules of Procedure Pages */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 2rem;
+            color: #333;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .modal-header {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f59e0b;
+            padding-bottom: 0.5rem;
+        }
+        .modal-body h3 {
+            margin: 1.5rem 0 0.5rem;
+            color: #1e293b;
+        }
+        .modal-body p, .modal-body ul {
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+        .modal-body ul { padding-left: 20px; }
+
+        /* Footer */
+        footer {
+            background: #0a192f;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-logo">DPS-84 <span>MUN</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#committees">Committees</a>
+            <a href="https://forms.gle/LT9NV54wUAiG1MpV6" target="_blank" class="btn-register">Register Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Official Banner -->
+    <section id="home" class="hero">
+        <h1>DPS-84 MUN, 1st Edition</h1>
+        <h2>Diplomacy, Discourse, and Global Solutions</h2>
+        <a href="#committees" class="hero-btn">Explore Committees</a>
+    </section>
+
+    <!-- Committees Section -->
+    <section id="committees">
+        <h2 class="section-title">Our Committees</h2>
+        <div class="committees-grid">
+            
+            <!-- UNGA -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=1000');"></div>
+                <div class="card-content">
+                    <h3 class="card-title">UNGA</h3>
+                    <p class="card-agenda"><strong>Agenda:</strong> Nuclear Non-Proliferation with Emphasis on Rising Tensions in the Strait of Hormuz</p>
+                    <button class="card-btn" onclick="openModal('modal-unga')">Rules of Procedure</button>
+                </div>
+            </div>
+
+            <!-- AIPPM -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://static.pib.gov.in/WriteReadData/userfiles/image/image002QGT9.jpg');"></div>
+                <div class="card-content">
+                    <h3 class="card-title">AIPPM</h3>
+                    <p class="card-agenda"><strong>Agenda:</strong> Reforming India's Education Policies with Emphasis on the Sonam Wangchuk Hunger Strike</p>
+                    <button class="card-btn" onclick="openModal('modal-aippm')">Rules of Procedure</button>
+                </div>
+            </div>
+
+            <!-- IP -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&q=80&w=1000');"></div>
+                <div class="card-content">
+                    <h3 class="card-title">International Press (IP)</h3>
+                    <p class="card-agenda"><strong>Role:</strong> Cover the conference through journalism, interviews, photography, and news reporting.</p>
+                    <button class="card-btn" onclick="openModal('modal-ip')">Rules of Procedure</button>
+                </div>
+            </div>
+
+            <!-- CCC -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&q=80&w=1000');"></div>
+                <div class="card-content">
+                    <h3 class="card-title">CCC</h3>
+                    <p class="card-agenda"><strong>Agenda:</strong> Classified</p>
+                    <button class="card-btn" onclick="openModal('modal-ccc')">Rules of Procedure</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modals (Rules of Procedure Pages) -->
+    
+    <!-- UNGA Modal -->
+    <div class="modal-overlay" id="modal-unga">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-unga')">&times;</button>
+            <h2 class="modal-header">UNGA - About & Rules of Procedure</h2>
+            <div class="modal-body">
+                <p><strong>About:</strong> The United Nations General Assembly is the main deliberative, policymaking, and representative organ of the UN. In this committee, delegates will navigate complex geopolitical hurdles to prevent nuclear escalation.</p>
+                <h3>Rules of Procedure:</h3>
+                <ul>
+                    <li><strong>Roll Call:</strong> Delegates may vote "Present" or "Present and Voting".</li>
+                    <li><strong>General Speaker's List (GSL):</strong> The default state of the committee. Delegates outline their country's broader stance on the agenda.</li>
+                    <li><strong>Moderated Caucus:</strong> A structured debate focusing on a specific sub-topic with a set speaking time.</li>
+                    <li><strong>Unmoderated Caucus:</strong> Informal debate where delegates can leave their seats to form blocs and draft working papers.</li>
+                    <li><strong>Draft Resolutions:</strong> Requires formal introduction and voting to pass as a resolution.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- AIPPM Modal -->
+    <div class="modal-overlay" id="modal-aippm">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-aippm')">&times;</button>
+            <h2 class="modal-header">AIPPM - About & Rules of Procedure</h2>
+            <div class="modal-body">
+                <p><strong>About:</strong> The All India Political Parties Meet brings together diverse political ideologies of India. Expect intense domestic political debate, centering on education reform and grassroots activism.</p>
+                <h3>Rules of Procedure:</h3>
+                <ul>
+                    <li><strong>Opening Statements:</strong> Representatives state their party's baseline perspective on the agenda.</li>
+                    <li><strong>Substantive Debate:</strong> Moderated discussion guided by the Executive Board (similar to Moderated Caucus).</li>
+                    <li><strong>Zero Hour:</strong> A specific time frame where members can raise matters of urgent public importance without prior notice.</li>
+                    <li><strong>Chit Passing:</strong> Permitted for private communications and negotiations, subject to Executive Board scrutiny.</li>
+                    <li><strong>Press Conferences:</strong> Members may be questioned directly by the IP.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- IP Modal -->
+    <div class="modal-overlay" id="modal-ip">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-ip')">&times;</button>
+            <h2 class="modal-header">International Press - About & Rules of Procedure</h2>
+            <div class="modal-body">
+                <p><strong>About:</strong> The International Press is the eyes and ears of the MUN. Journalists and photographers will document proceedings, expose hypocrisies, and capture the essence of the debate.</p>
+                <h3>Guidelines & Procedure:</h3>
+                <ul>
+                    <li><strong>Articles & Editorials:</strong> Reporters must submit a set number of articles (opinion pieces, beat reports, or interviews) by the end of each day.</li>
+                    <li><strong>Photography:</strong> Photographers must capture high-quality, candid, and formal moments without disrupting committee flow.</li>
+                    <li><strong>Press Conferences:</strong> IP members can request the Executive Board of any committee to hold a press conference to grill delegates.</li>
+                    <li><strong>Code of Conduct:</strong> Absolute neutrality is expected in news reports, while opinion pieces may be biased based on the assigned news agency.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CCC Modal -->
+    <div class="modal-overlay" id="modal-ccc">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-ccc')">&times;</button>
+            <h2 class="modal-header">Continuous Crisis Committee - About & RoP</h2>
+            <div class="modal-body">
+                <p><strong>About:</strong> The CCC is dynamic and unpredictable. With a classified agenda, delegates must think on their feet, reacting to real-time crisis updates provided by the backroom.</p>
+                <h3>Rules of Procedure:</h3>
+                <ul>
+                    <li><strong>Round Robin:</strong> A rapid-fire opening session where each member gives a brief introductory stance.</li>
+                    <li><strong>Directives:</strong> Instead of long resolutions, delegates write short action-oriented directives (Personal, Joint, or Committee directives) to be executed by the backroom.</li>
+                    <li><strong>Crisis Updates:</strong> The backroom will interrupt proceedings with news updates, requiring immediate shifts in strategy.</li>
+                    <li><strong>Portfolio Powers:</strong> Delegates must leverage the specific, hidden powers and resources available to their assigned character/portfolio.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Delhi Public School, Sector - 84. Model United Nations, 1st Edition.</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
